@@ -1,0 +1,17 @@
+{
+  "name": "zhiyou-gongshu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "智游拱墅 · 杭州拱墅区运河文旅虚拟数字人交互系统（浙江树人学院《人工智能》课程大作业）",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
