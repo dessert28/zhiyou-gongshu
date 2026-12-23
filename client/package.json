@@ -1,0 +1,9 @@
+{
+  "name": "zhiyou-gongshu-client",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vue 3 浏览器 ESM 免构建前端，由后端 Express 直接托管 client/public",
+  "scripts": {
+    "serve": "node ../server/index.js"
+  }
+}
