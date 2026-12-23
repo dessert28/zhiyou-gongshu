@@ -5,6 +5,8 @@
   "description": "智游拱墅 · 杭州拱墅区运河文旅虚拟数字人交互系统（浙江树人学院《人工智能》课程大作业）",
   "type": "module",
   "scripts": {
+    "test": "node --test",
+    "test:ui": "node checks/journey.cjs",
     "start": "node server/index.js",
     "dev": "node --watch server/index.js"
   },
@@ -13,5 +15,8 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }

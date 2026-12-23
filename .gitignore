@@ -2,5 +2,6 @@ node_modules/
 client/node_modules/
 client/dist/
 .env
+.tmp-edge/
 *.log
 .DS_Store
