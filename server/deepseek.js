@@ -55,8 +55,8 @@ export async function chat(messages, { temperature = 0.7, max_tokens = 400, time
       signal: controller.signal,
     });
     if (!resp.ok) {
-      const text = await resp.text().catch(() => '');
-      throw new Error(`DeepSeek HTTP ${resp.status}: ${text.slice(0, 160)}`);
+      await resp.body?.cancel();
+      throw new Error(`DeepSeek HTTP ${resp.status}`);
     }
     const data = await resp.json();
     return data?.choices?.[0]?.message?.content?.trim() || '';
