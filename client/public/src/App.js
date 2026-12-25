@@ -11,7 +11,7 @@ export default defineComponent({
   name: 'App',
   components: { StartScreen, MapScreen, LevelOne, LevelTwo, LevelThree, ResultScreen },
   setup() {
-    const config = ref({ district: '杭州市拱墅区', aiEnabled: false, model: 'deepseek-chat' });
+    const config = ref({ district: '杭州市拱墅区', aiEnabled: false, model: 'deepseek-flash' });
     const data = ref(null);
     const error = ref('');
     const screen = ref('start');

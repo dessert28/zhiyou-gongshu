@@ -34,7 +34,7 @@ export function buildAnalyzeMessages(metrics, choiceCorrect, feedback) {
   return [
     {
       role: 'system',
-      content: `${GUIDE_PERSONA}。你是景区运营分析助手。请基于程序计算出的客流指标，用 120 字以内解释异常原因并给出运营建议。约束：只解读给定数值，不改写或臆造数字；不使用 Markdown 标记；语气鼓励玩家。`,
+      content: `${GUIDE_PERSONA}。你是景区运营分析助手。数据是教学模拟的本周与上周周末同一时段客流，单位为人次。current 指本周，previous 指上周，yoyPercent 表示较上周增长的百分比。请在 120 字内说明异常点位、时段、两周数值、增长幅度和运营建议。用“本周末”和“上周末”表述，避免使用“今日”或“同比”。未提供原因时不要推断。约束：只解读给定数值，不改写或臆造数字；不使用 Markdown 标记；语气鼓励玩家。`,
     },
     {
       role: 'user',

@@ -24,7 +24,7 @@ loadEnv();
 export const aiConfig = {
   apiKey: process.env.DEEPSEEK_API_KEY || '',
   baseUrl: (process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com').replace(/\/$/, ''),
-  model: process.env.DEEPSEEK_MODEL || 'deepseek-chat',
+  model: process.env.DEEPSEEK_MODEL || 'deepseek-flash',
   get enabled() {
     return Boolean(this.apiKey);
   },
@@ -49,6 +49,8 @@ export async function chat(messages, { temperature = 0.7, max_tokens = 400, time
       body: JSON.stringify({
         model: aiConfig.model,
         messages,
+        // 短回答关闭思考模式，避免推理占用正文额度。
+        ...(aiConfig.model === 'deepseek-flash' ? { thinking: { type: 'disabled' } } : {}),
         temperature,
         max_tokens,
       }),
